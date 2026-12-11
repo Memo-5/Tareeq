@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b1020;
+  --card: #121a30;
+  --border: #223055;
+  --text: #f3f6ff;
+  --muted: #9aa7c7;
+  --accent: #3b82f6;
+  --accent-2: #10b981;
+}
+
+body {
+  background: radial-gradient(circle at top right, #162244 0%, #0b1020 55%, #070a14 100%);
+  color: var(--text);
+  min-height: 100vh;
+  font-family: "Cairo", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.glass-card {
+  background: rgba(18, 26, 48, 0.85);
+  border: 1px solid rgba(56, 78, 132, 0.35);
+  backdrop-filter: blur(12px);
+}
