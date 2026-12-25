@@ -1,6 +1,8 @@
 package com.tareeq.config;
 
+import com.tareeq.audit.RequestAuditFilter;
 import com.tareeq.auth.JwtAuthFilter;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -26,10 +28,14 @@ import java.util.List;
 public class SecurityConfig {
 
     private final JwtAuthFilter jwtAuthFilter;
+    private final RequestAuditFilter requestAuditFilter;
     private final TareeqProperties properties;
 
-    public SecurityConfig(JwtAuthFilter jwtAuthFilter, TareeqProperties properties) {
+    public SecurityConfig(JwtAuthFilter jwtAuthFilter,
+                          RequestAuditFilter requestAuditFilter,
+                          TareeqProperties properties) {
         this.jwtAuthFilter = jwtAuthFilter;
+        this.requestAuditFilter = requestAuditFilter;
         this.properties = properties;
     }
 
@@ -45,10 +51,19 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/fields", "/api/fields/{slug}").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/news", "/api/opportunities").permitAll()
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**", "/actuator/health").permitAll()
+                        .requestMatchers("/api/audit/logs", "/api/audit/errors", "/api/audit/trace/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+                .addFilterAfter(requestAuditFilter, JwtAuthFilter.class)
                 .build();
+    }
+
+    @Bean
+    public FilterRegistrationBean<RequestAuditFilter> requestAuditFilterRegistration(RequestAuditFilter filter) {
+        FilterRegistrationBean<RequestAuditFilter> registration = new FilterRegistrationBean<>(filter);
+        registration.setEnabled(false);
+        return registration;
     }
 
     @Bean

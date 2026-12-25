@@ -6,8 +6,8 @@ spring:
     name: tareeq-backend
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/tareeq}
-    username: ${POSTGRES_USER:tareeq}
-    password: ${POSTGRES_PASSWORD:tareeq_secret}
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:12345}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
